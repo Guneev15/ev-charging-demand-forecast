@@ -1,5 +1,8 @@
 # Dynamic EV Charging Station Demand & Off-Peak Tariff Forecaster
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ev-charging-deman-ftzt8cr5hw4upbmenlhduv.streamlit.app/)
+**Live Demo:** https://ev-charging-deman-ftzt8cr5hw4upbmenlhduv.streamlit.app/
+
 A chronological time-series forecasting and dynamic Time-of-Use (TOU) tariff simulation system for multi-cluster EV charging networks.
 
 ---
