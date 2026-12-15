@@ -12,6 +12,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from src.data_generator import main as generate_data_main
 from src.model import (
     BUNDLE_PATH,
     DATA_PATH,
@@ -19,6 +20,7 @@ from src.model import (
     evaluate_regression,
     load_dataset,
     simulate_offpeak_tariff,
+    train_and_evaluate,
 )
 
 st.set_page_config(
@@ -134,12 +136,11 @@ def render_kpi_card(label: str, value: str, delta: str) -> str:
 
 
 def main() -> None:
-    if not Path(BUNDLE_PATH).exists() or not Path(METRICS_PATH).exists():
-        st.error(
-            "Forecast artifacts not found. Run `python -m src.data_generator` and "
-            "`python -m src.model` first."
-        )
-        return
+    if not Path(BUNDLE_PATH).exists() or not Path(METRICS_PATH).exists() or not Path(DATA_PATH).exists():
+        with st.spinner("First-run setup: generating EV demand dataset and training forecast model..."):
+            if not Path(DATA_PATH).exists():
+                generate_data_main()
+            train_and_evaluate()
 
     bundle = load_bundle()
     metrics = load_metrics()
