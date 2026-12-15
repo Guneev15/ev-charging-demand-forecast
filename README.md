@@ -1,9 +1,9 @@
-# Dynamic EV Charging Station Demand & Off-Peak Tariff Forecaster
+# EV Charging Demand Forecast
 
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ev-charging-deman-ftzt8cr5hw4upbmenlhduv.streamlit.app/)
 **Live Demo:** https://ev-charging-deman-ftzt8cr5hw4upbmenlhduv.streamlit.app/
 
-A chronological time-series forecasting and dynamic Time-of-Use (TOU) tariff simulation system for multi-cluster EV charging networks.
+A chronological time-series forecasting and Time-of-Use (TOU) off-peak tariff simulation project for multi-cluster EV charging networks.
 
 ---
 
@@ -11,7 +11,7 @@ A chronological time-series forecasting and dynamic Time-of-Use (TOU) tariff sim
 
 EV charging operators face sharp temporal mismatch across station archetypes (`Highway_Fast`, `Office_Park`, `Residential_Hub`, `Shopping_Mall`): rapid adoption pushes evening peak demand above port capacity (**607** overload hours over 90 days), creating driver wait queues and transformer stress.
 
-This project forecasts hourly charging demand using strictly chronological lag/cyclical/weather features and simulates how off-peak price discounts shave peak grid load.
+This project forecasts hourly charging demand using strictly chronological lag, cyclical, and weather features and simulates how off-peak price discounts shave peak grid load.
 
 ---
 
@@ -37,7 +37,7 @@ This project forecasts hourly charging demand using strictly chronological lag/c
 
 - **Peak Load Shaved (`17:00–21:00`)**: **13.00%** (`806.3` sessions shifted off-peak)
 - **Overload Hours Avoided**: **27 hours** (`192` baseline → `165` simulated overload hours)
-- **Revenue Impact**: `$160,738.45` baseline → `$136,916.16` simulated (`-14.82%`), quantifying the exact grid-reliability vs. tariff-margin trade-off.
+- **Revenue Impact**: `$160,738.45` baseline → `$136,916.16` simulated (`-14.82%`), quantifying the grid-reliability vs. tariff-margin trade-off.
 
 ---
 
@@ -45,7 +45,7 @@ This project forecasts hourly charging demand using strictly chronological lag/c
 
 ```text
 ev-charging-demand-forecast/
-├── .streamlit/config.toml      # Dark slate mobility theme
+├── .streamlit/config.toml      # Light minimalist theme
 ├── artifacts/
 │   ├── forecast_bundle.joblib  # Preprocessor, XGBRegressor, test predictions
 │   └── metrics.json            # Overall & per-cluster metrics, feature importances, tariff snapshot
@@ -59,8 +59,8 @@ ev-charging-demand-forecast/
 │   └── model.py                # Chronological feature pipeline, XGBoost vs Naive, simulate_offpeak_tariff()
 ├── tests/
 │   └── test_core.py            # Unit tests (determinism, zero-leakage split, model lift, simulator)
-├── app.py                      # 4-tab Streamlit + Plotly Mobility Studio
-├── INTERVIEW_GUIDE.md          # Senior DS interview talking points & deep-dive Q&A
+├── app.py                      # 4-view Streamlit + Plotly dashboard
+├── INTERVIEW_GUIDE.md          # Interview talking points & deep-dive Q&A
 └── requirements.txt
 ```
 
@@ -80,6 +80,6 @@ python -m src.model
 # 3. Run unit tests
 python -m unittest discover -s tests -v
 
-# 4. Launch Mobility Studio dashboard
+# 4. Launch dashboard
 streamlit run app.py
 ```

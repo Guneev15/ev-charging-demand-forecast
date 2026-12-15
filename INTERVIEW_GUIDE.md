@@ -1,12 +1,12 @@
-# Interview & Portfolio Defense Guide — EV Charging Demand Forecast
+# Interview Guide — EV Charging Demand Forecast
 
 Use this guide to explain the time-series engineering, zero-leakage discipline, and pricing simulation behind `ev-charging-demand-forecast`.
 
 ---
 
-## 60-Second Executive Pitch
+## 60-Second Pitch
 
-> "I built an hourly EV charging demand forecasting and dynamic tariff simulation platform across four distinct station archetypes (`Highway_Fast`, `Office_Park`, `Residential_Hub`, `Shopping_Mall`) covering **8,640** hourly observations over 90 days.
+> "I built an EV Charging Demand Forecast and off-peak tariff simulator across four station archetypes (`Highway_Fast`, `Office_Park`, `Residential_Hub`, `Shopping_Mall`) covering **8,640** hourly observations over 90 days.
 > To prevent future data leakage, I enforced a **strict chronological split** (Days 8–70 train, Days 71–90 test) and engineered cyclical `sin/cos` time encodings alongside strictly past-only lag (`t-1h`, `t-24h`, `t-168h`) and rolling 24h mean features.
 > An `XGBRegressor` reduced forecast **MAE by 33.0%** compared to a `t - 168h` Seasonal Naive baseline (`1.0237` vs `1.5281` sessions/hr; **RMSE `1.2758`**, **R² `0.9689`**). I then connected those forecasts to an interactive **Off-Peak Tariff Simulator** showing that a **20% off-peak discount** (at `0.65` elasticity) shaves **13.0%** of `17:00–21:00` peak load and eliminates **27 overload hours** across the 20-day test horizon."
 
